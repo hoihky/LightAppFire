@@ -1,0 +1,27 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Framework/">
+    <Project Path="src/Framework/LightAppFire.Abstractions/LightAppFire.Abstractions.csproj" />
+    <Project Path="src/Framework/LightAppFire.Application/LightAppFire.Application.csproj" />
+    <Project Path="src/Framework/LightAppFire.Core/LightAppFire.Core.csproj" />
+    <Project Path="src/Framework/LightAppFire.Hosting/LightAppFire.Hosting.csproj" />
+    <Project Path="src/Framework/LightAppFire.Infrastructure.EntityFrameworkCore/LightAppFire.Infrastructure.EntityFrameworkCore.csproj" />
+  </Folder>
+  <Folder Name="/src/Hosts/">
+    <Project Path="src/Hosts/LightAppFire.Api.Host/LightAppFire.Api.Host.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/" />
+  <Folder Name="/src/Modules/Catalog/">
+    <Project Path="src/Modules/Catalog/LightAppFire.Modules.Catalog.Application/LightAppFire.Modules.Catalog.Application.csproj" />
+    <Project Path="src/Modules/Catalog/LightAppFire.Modules.Catalog.Domain/LightAppFire.Modules.Catalog.Domain.csproj" />
+    <Project Path="src/Modules/Catalog/LightAppFire.Modules.Catalog.Infrastructure/LightAppFire.Modules.Catalog.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LightAppFire.Api.Host.Tests/LightAppFire.Api.Host.Tests.csproj" />
+    <Project Path="tests/LightAppFire.Core.Tests/LightAppFire.Core.Tests.csproj" />
+    <Project Path="tests/LightAppFire.Infrastructure.EntityFrameworkCore.Tests/LightAppFire.Infrastructure.EntityFrameworkCore.Tests.csproj" />
+  </Folder>
+  <Project Path="../lightmapper/src/LightMapper.SourceGenerators/LightMapper.SourceGenerators.csproj" />
+  <Project Path="../lightmapper/src/LightMapper/LightMapper.csproj" />
+  <Project Path="../lightmediator/src/LightMediator/LightMediator.csproj" />
+</Solution>

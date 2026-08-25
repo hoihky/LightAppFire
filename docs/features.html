@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Features — LightAppFire</title>
+  <meta name="description" content="Complete catalog of planned and delivered LightAppFire features across framework kernel, domain, application, persistence, and API layers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <a href="index.html" class="brand">LightAppFire</a>
+      <nav class="topbar-nav" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="architecture.html">Architecture</a>
+        <a href="features.html" class="is-active" aria-current="page">Features</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="coding-standards.html">Coding standards</a>
+      </nav>
+    </header>
+
+    <main class="portfolio-layout">
+      <article class="portfolio-main doc-body">
+        <header class="doc-header">
+          <h1>Feature list</h1>
+          <p class="doc-lead">
+            Complete catalog of planned and delivered features. See the
+            <a href="roadmap.html">Roadmap</a> for delivery phases.
+          </p>
+          <p><strong>Legend:</strong> <span class="status-done">✅ Delivered</span> · 🚧 In progress · <span class="status-planned">⬜ Planned</span></p>
+        </header>
+
+        <section id="kernel">
+          <h2>Core Framework Kernel</h2>
+          <table>
+            <thead><tr><th>ID</th><th>Feature</th><th>Phase</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>F-01</td><td>Module system (<code>IAppModule</code>, dependency ordering)</td><td>1</td><td class="status-done">✅</td></tr>
+              <tr><td>F-02</td><td>Composition root (<code>AddLightAppFire</code>)</td><td>1</td><td class="status-done">✅</td></tr>
+              <tr><td>F-03</td><td>Assembly scanning per module namespace</td><td>1</td><td class="status-done">✅</td></tr>
+              <tr><td>F-04</td><td>Result pattern (<code>Result</code> / <code>Result&lt;T&gt;</code>)</td><td>1</td><td class="status-done">✅</td></tr>
+              <tr><td>F-05</td><td>Error model (<code>AppError</code> → Problem Details)</td><td>2</td><td class="status-done">✅</td></tr>
+              <tr><td>F-07</td><td>Clock abstraction (<code>ISystemClock</code>)</td><td>2</td><td class="status-done">✅</td></tr>
+              <tr><td>F-08</td><td>Correlation ID propagation</td><td>2</td><td class="status-done">✅</td></tr>
+              <tr><td>F-09</td><td>Request context (<code>IRequestContext</code>)</td><td>2</td><td class="status-done">✅</td></tr>
+              <tr><td>F-10</td><td>Options validation at startup</td><td>4</td><td class="status-done">✅</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="domain">
+          <h2>Domain Layer Primitives</h2>
+          <table>
+            <thead><tr><th>ID</th><th>Feature</th><th>Phase</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>F-11</td><td>Entity base (<code>Entity&lt;TId&gt;</code>)</td><td>1</td><td class="status-done">✅</td></tr>
+              <tr><td>F-12</td><td>Aggregate root</td><td>1</td><td class="status-done">✅</td></tr>
+              <tr><td>F-13</td><td>Value objects</td><td>1</td><td class="status-done">✅</td></tr>
+              <tr><td>F-14</td><td>Domain events (<code>IDomainEvent</code>)</td><td>3</td><td class="status-done">✅</td></tr>
+              <tr><td>F-15</td><td>Specification pattern</td><td>3</td><td class="status-done">✅</td></tr>
+              <tr><td>F-16</td><td>Auditable entity</td><td>3</td><td class="status-done">✅</td></tr>
+              <tr><td>F-17</td><td>Soft delete</td><td>3</td><td class="status-done">✅</td></tr>
+              <tr><td>F-18</td><td>Multi-tenancy marker</td><td>5</td><td class="status-planned">⬜</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="application">
+          <h2>Application Layer (CQRS + LightMediator)</h2>
+          <table>
+            <thead><tr><th>ID</th><th>Feature</th><th>Phase</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>F-19</td><td>Command/Query conventions</td><td>1</td><td class="status-done">✅</td></tr>
+              <tr><td>F-20</td><td>Validation middleware</td><td>2</td><td class="status-done">✅</td></tr>
+              <tr><td>F-21</td><td>Logging middleware</td><td>1</td><td class="status-done">✅</td></tr>
+              <tr><td>F-22</td><td>Transaction middleware</td><td>2</td><td class="status-done">✅</td></tr>
+              <tr><td>F-25</td><td>Configurable pipeline ordering</td><td>2</td><td class="status-done">✅</td></tr>
+              <tr><td>F-28</td><td>Handler-not-found HTTP mapping</td><td>2</td><td class="status-done">✅</td></tr>
+              <tr><td>F-29</td><td>Mediator startup validation</td><td>1</td><td class="status-done">✅</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="mapping">
+          <h2>Mapping (LightMapper)</h2>
+          <table>
+            <thead><tr><th>ID</th><th>Feature</th><th>Phase</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>F-30</td><td>Entity → DTO mapping conventions</td><td>1</td><td class="status-done">✅</td></tr>
+              <tr><td>F-31</td><td>Bidirectional maps</td><td>2</td><td class="status-planned">⬜</td></tr>
+              <tr><td>F-32</td><td>After-map hooks</td><td>2</td><td class="status-planned">⬜</td></tr>
+              <tr><td>F-33</td><td>DI registration (<code>AddLightMapperMappers</code>)</td><td>1</td><td class="status-done">✅</td></tr>
+              <tr><td>F-34</td><td>Ignore sensitive fields</td><td>2</td><td class="status-planned">⬜</td></tr>
+              <tr><td>F-35</td><td>Nested/collection map patterns</td><td>2</td><td class="status-planned">⬜</td></tr>
+              <tr><td>F-36</td><td>API request/response boundary separation</td><td>2</td><td class="status-planned">⬜</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="persistence">
+          <h2>Persistence &amp; Data Access</h2>
+          <table>
+            <thead><tr><th>ID</th><th>Feature</th><th>Phase</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>F-37</td><td>Repository abstraction</td><td>1</td><td class="status-done">✅</td></tr>
+              <tr><td>F-38</td><td>Unit of Work</td><td>1</td><td class="status-done">✅</td></tr>
+              <tr><td>F-39</td><td>EF Core DbContext base</td><td>3</td><td class="status-done">✅</td></tr>
+              <tr><td>F-40</td><td>Global query filters</td><td>3</td><td class="status-done">✅</td></tr>
+              <tr><td>F-41</td><td>SaveChanges interceptor</td><td>3</td><td class="status-done">✅</td></tr>
+              <tr><td>F-42</td><td>Per-module migrations</td><td>3</td><td class="status-done">✅</td></tr>
+              <tr><td>F-43</td><td>Pagination (<code>PagedResult&lt;T&gt;</code>)</td><td>2</td><td class="status-done">✅</td></tr>
+              <tr><td>F-44</td><td>Specification → EF evaluator</td><td>3</td><td class="status-done">✅</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="api">
+          <h2>API / Presentation Layer</h2>
+          <table>
+            <thead><tr><th>ID</th><th>Feature</th><th>Phase</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>F-45</td><td>Controller base</td><td>2</td><td class="status-planned">⬜</td></tr>
+              <tr><td>F-46</td><td>Minimal API extensions</td><td>1</td><td class="status-done">✅</td></tr>
+              <tr><td>F-47</td><td>Problem Details exception handler</td><td>2</td><td class="status-done">✅</td></tr>
+              <tr><td>F-48</td><td>Validation error responses</td><td>2</td><td class="status-done">✅</td></tr>
+              <tr><td>F-49</td><td>OpenAPI / Swagger</td><td>0</td><td class="status-done">✅</td></tr>
+              <tr><td>F-50</td><td>API versioning</td><td>4</td><td class="status-done">✅</td></tr>
+              <tr><td>F-51</td><td>Rate limiting</td><td>4</td><td class="status-done">✅</td></tr>
+              <tr><td>F-52</td><td>CORS policy conventions</td><td>4</td><td class="status-done">✅</td></tr>
+              <tr><td>F-53</td><td>Health checks</td><td>4</td><td class="status-done">✅</td></tr>
+              <tr><td>F-54</td><td>HATEOAS (optional)</td><td>6</td><td class="status-planned">⬜</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="cross-cutting">
+          <h2>Cross-Cutting Infrastructure</h2>
+          <table>
+            <thead><tr><th>ID</th><th>Feature</th><th>Phase</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>F-55</td><td>Structured logging enrichers</td><td>2</td><td class="status-planned">⬜</td></tr>
+              <tr><td>F-56</td><td>OpenTelemetry</td><td>5</td><td class="status-planned">⬜</td></tr>
+              <tr><td>F-57</td><td>Memory + Redis caching</td><td>5</td><td class="status-planned">⬜</td></tr>
+              <tr><td>F-58</td><td>Background jobs</td><td>5</td><td class="status-planned">⬜</td></tr>
+              <tr><td>F-59</td><td>Outbox pattern</td><td>3–5</td><td class="status-done">✅ (stub)</td></tr>
+              <tr><td>F-60</td><td>Idempotency middleware</td><td>4</td><td class="status-done">✅</td></tr>
+              <tr><td>F-61</td><td>File storage abstraction</td><td>5</td><td class="status-planned">⬜</td></tr>
+              <tr><td>F-62</td><td>Email sender abstraction</td><td>5</td><td class="status-planned">⬜</td></tr>
+              <tr><td>F-63</td><td>Feature flags</td><td>5</td><td class="status-planned">⬜</td></tr>
+              <tr><td>F-64</td><td>Localization</td><td>6</td><td class="status-planned">⬜</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="security">
+          <h2>Security</h2>
+          <table>
+            <thead><tr><th>ID</th><th>Feature</th><th>Phase</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>F-65</td><td>JWT + cookie authentication</td><td>5</td><td class="status-planned">⬜</td></tr>
+              <tr><td>F-66</td><td>Policy-based authorization</td><td>5</td><td class="status-planned">⬜</td></tr>
+              <tr><td>F-67</td><td>Current user service</td><td>5</td><td class="status-planned">⬜</td></tr>
+              <tr><td>F-68</td><td>Data protection</td><td>5</td><td class="status-planned">⬜</td></tr>
+              <tr><td>F-69</td><td>Secrets configuration</td><td>2</td><td class="status-planned">⬜</td></tr>
+              <tr><td>F-70</td><td>Anti-forgery (MVC)</td><td>7</td><td class="status-planned">⬜</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="dx">
+          <h2>Developer Experience</h2>
+          <table>
+            <thead><tr><th>ID</th><th>Feature</th><th>Phase</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>F-71</td><td><code>dotnet new</code> templates</td><td>6</td><td class="status-planned">⬜</td></tr>
+              <tr><td>F-72</td><td>Reference sample modules</td><td>1</td><td class="status-done">✅</td></tr>
+              <tr><td>F-73</td><td>Architecture tests (NetArchTest)</td><td>6</td><td class="status-planned">⬜</td></tr>
+              <tr><td>F-74</td><td>Module generator CLI</td><td>6</td><td class="status-planned">⬜</td></tr>
+              <tr><td>F-75</td><td>Documentation site</td><td>6</td><td class="status-planned">⬜</td></tr>
+              <tr><td>F-76</td><td>Diagnostic endpoint (dev)</td><td>4</td><td class="status-done">✅</td></tr>
+              <tr><td>F-77</td><td>Integration test harness</td><td>1</td><td class="status-done">✅</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="patterns">
+          <h2>Design Patterns</h2>
+          <table>
+            <thead><tr><th>Pattern</th><th>Location</th></tr></thead>
+            <tbody>
+              <tr><td>CQRS</td><td>LightMediator commands/queries</td></tr>
+              <tr><td>Mediator</td><td><code>IMediator</code></td></tr>
+              <tr><td>Pipeline / Chain of Responsibility</td><td><code>IRequestMiddleware&lt;,&gt;</code></td></tr>
+              <tr><td>Repository</td><td><code>IRepository&lt;T&gt;</code></td></tr>
+              <tr><td>Unit of Work</td><td><code>IUnitOfWork</code></td></tr>
+              <tr><td>Specification</td><td><code>ISpecification&lt;T&gt;</code> (Phase 3)</td></tr>
+              <tr><td>Domain Events</td><td><code>INotification</code> + outbox (Phase 3)</td></tr>
+              <tr><td>Result / Railway-oriented</td><td><code>Result&lt;T&gt;</code></td></tr>
+              <tr><td>Module / Plugin</td><td><code>IAppModule</code></td></tr>
+              <tr><td>Strategy</td><td>Swappable providers (Phase 5)</td></tr>
+              <tr><td>Decorator</td><td>Middleware wrapping handlers</td></tr>
+              <tr><td>Facade</td><td><code>Maps</code>, <code>AddLightAppFire()</code></td></tr>
+              <tr><td>Options</td><td><code>IOptions&lt;T&gt;</code> modules (Phase 2)</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="non-goals">
+          <h2>Non-Goals (v1)</h2>
+          <ul>
+            <li>Full microservices orchestration / saga framework</li>
+            <li>GraphQL server in core</li>
+            <li>Built-in admin UI</li>
+            <li>ORM alternatives beyond EF Core in core</li>
+            <li>Event sourcing as default</li>
+            <li>Replacing LightMediator or LightMapper in core</li>
+          </ul>
+        </section>
+
+        <footer class="site-footer">
+          <p>
+            <a href="index.html">Overview</a>
+            · <a href="architecture.html">Architecture</a>
+            · <a href="roadmap.html">Roadmap</a>
+            · <a href="coding-standards.html">Coding standards</a>
+          </p>
+        </footer>
+      </article>
+
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <ul>
+          <li><a href="#kernel">Core kernel</a></li>
+          <li><a href="#domain">Domain layer</a></li>
+          <li><a href="#application">Application layer</a></li>
+          <li><a href="#mapping">Mapping</a></li>
+          <li><a href="#persistence">Persistence</a></li>
+          <li><a href="#api">API layer</a></li>
+          <li><a href="#cross-cutting">Cross-cutting</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="#dx">Developer experience</a></li>
+          <li><a href="#patterns">Design patterns</a></li>
+          <li><a href="#non-goals">Non-goals</a></li>
+        </ul>
+      </aside>
+    </main>
+  </div>
+</body>
+</html>

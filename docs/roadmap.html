@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roadmap — LightAppFire</title>
+  <meta name="description" content="LightAppFire development roadmap: phased delivery from foundation through v1.0 release.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <a href="index.html" class="brand">LightAppFire</a>
+      <nav class="topbar-nav" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="architecture.html">Architecture</a>
+        <a href="features.html">Features</a>
+        <a href="roadmap.html" class="is-active" aria-current="page">Roadmap</a>
+        <a href="coding-standards.html">Coding standards</a>
+      </nav>
+    </header>
+
+    <main class="portfolio-layout">
+      <article class="portfolio-main doc-body">
+        <header class="doc-header">
+          <h1>Development roadmap</h1>
+          <p class="doc-lead">
+            LightAppFire is a lightweight ASP.NET Core foundation for Web APIs and web applications built as a
+            <strong>modular monolith</strong> with <strong>Clean Architecture</strong> and <strong>CQRS</strong>,
+            powered by LightMediator and LightMapper.
+          </p>
+        </header>
+
+        <section id="phase-0">
+          <h2>Phase 0 — Foundation &amp; Governance (Weeks 1–2)</h2>
+          <p><strong>Goal:</strong> Repository skeleton, conventions, CI, empty runnable host.</p>
+          <table>
+            <thead><tr><th>Deliverable</th><th>Details</th></tr></thead>
+            <tbody>
+              <tr><td>Solution scaffold</td><td>Framework + Host + sample module folders</td></tr>
+              <tr><td>Coding standards</td><td>Naming, layer rules, module layout (<a href="coding-standards.html">Coding standards</a>)</td></tr>
+              <tr><td>CI pipeline</td><td><code>dotnet build</code>, <code>dotnet test</code> on push/PR</td></tr>
+              <tr><td>Package references</td><td>Project-reference LightMediator + LightMapper</td></tr>
+              <tr><td>Empty API host</td><td><code>/health</code> returns 200, OpenAPI in Development</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Exit criteria:</strong> Clean build, tests pass, architecture test project exists.</p>
+          <p><strong>Status:</strong> <span class="status-done">✅ Complete.</span></p>
+        </section>
+
+        <section id="phase-1">
+          <h2>Phase 1 — Core Kernel (Weeks 3–5)</h2>
+          <p><strong>Goal:</strong> Minimal framework that boots, registers modules, dispatches one command.</p>
+          <table>
+            <thead><tr><th>Deliverable</th><th>Features</th></tr></thead>
+            <tbody>
+              <tr><td><code>LightAppFire.Abstractions</code></td><td><code>IAppModule</code>, <code>Result&lt;T&gt;</code>, <code>AppError</code>, <code>IUnitOfWork</code></td></tr>
+              <tr><td><code>LightAppFire.Core</code></td><td><code>Entity&lt;TId&gt;</code>, <code>AggregateRoot</code>, <code>ValueObject</code>, <code>Guard</code></td></tr>
+              <tr><td><code>LightAppFire.Hosting</code></td><td><code>AddLightAppFire()</code>, module discovery, ordered registration</td></tr>
+              <tr><td><code>LightAppFire.Application</code></td><td>LightMediator registration wrapper, logging middleware</td></tr>
+              <tr><td>Reference module</td><td><strong>Catalog</strong>: CreateProduct command end-to-end (in-memory store)</td></tr>
+              <tr><td>Tests</td><td>Unit tests for Result, module registration, one handler integration test</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Exit criteria:</strong> POST <code>/api/products</code> creates product via mediator; handler registered from module assembly.</p>
+          <p><strong>Status:</strong> <span class="status-done">✅ Complete.</span></p>
+        </section>
+
+        <section id="phase-2">
+          <h2>Phase 2 — Application Pipeline (Weeks 6–8)</h2>
+          <p><strong>Goal:</strong> Production-grade CQRS pipeline with validation, errors, mapping.</p>
+          <table>
+            <thead><tr><th>Deliverable</th><th>Features</th></tr></thead>
+            <tbody>
+              <tr><td>Validation middleware</td><td>FluentValidation integration, 400 Problem Details</td></tr>
+              <tr><td>Transaction middleware</td><td><code>IUnitOfWork</code> scope for commands</td></tr>
+              <tr><td>Exception middleware</td><td>Global handler, dev vs prod error detail</td></tr>
+              <tr><td>LightMapper integration</td><td>Module mapping setup, <code>[LightMap]</code> for Entity ↔ DTO</td></tr>
+              <tr><td>Correlation + request context</td><td>HTTP middleware → scoped <code>IRequestContext</code></td></tr>
+              <tr><td>Result → HTTP mapping</td><td>Controller/minimal API helpers</td></tr>
+              <tr><td>Catalog module extended</td><td>GetProduct query, list with pagination, update, delete</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Exit criteria:</strong> Full CRUD with validation errors, mapped DTOs, structured logs with correlation id.</p>
+          <p><strong>Status:</strong> <span class="status-done">✅ Complete.</span></p>
+        </section>
+
+        <section id="phase-3">
+          <h2>Phase 3 — Persistence Layer (Weeks 9–12)</h2>
+          <p><strong>Goal:</strong> EF Core as default persistence with Clean Architecture compliance.</p>
+          <table>
+            <thead><tr><th>Deliverable</th><th>Features</th></tr></thead>
+            <tbody>
+              <tr><td><code>Infrastructure.EntityFrameworkCore</code></td><td>Base DbContext, repositories, specifications</td></tr>
+              <tr><td>Auditing interceptor</td><td>Created/modified metadata</td></tr>
+              <tr><td>Soft delete filter</td><td>Global query filter</td></tr>
+              <tr><td>Domain events dispatch</td><td>Collect on SaveChanges, publish via mediator</td></tr>
+              <tr><td>Migrations</td><td>Initial Catalog schema</td></tr>
+              <tr><td>Outbox (basic)</td><td>Table + background dispatcher stub</td></tr>
+              <tr><td>Integration tests</td><td>Testcontainers or SQLite in-memory</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Exit criteria:</strong> Catalog module persists to database; domain events fire after commit.</p>
+          <p><strong>Status:</strong> <span class="status-done">✅ Complete.</span></p>
+        </section>
+
+        <section id="phase-4">
+          <h2>Phase 4 — API Platform (Weeks 13–15)</h2>
+          <p><strong>Goal:</strong> Complete Web API foundation for real projects.</p>
+          <table>
+            <thead><tr><th>Deliverable</th><th>Features</th></tr></thead>
+            <tbody>
+              <tr><td>OpenAPI enhancements</td><td>Schemas for Result, validation errors</td></tr>
+              <tr><td>API versioning</td><td>v1 default, extensible</td></tr>
+              <tr><td>Health checks</td><td>DB, Redis (optional), custom module checks</td></tr>
+              <tr><td>Rate limiting</td><td>Config-driven policies</td></tr>
+              <tr><td>Idempotency middleware</td><td>For POST commands</td></tr>
+              <tr><td>Caching middleware</td><td>Query cache with invalidation on commands</td></tr>
+              <tr><td>Pagination standard</td><td><code>PagedRequest</code> / <code>PagedResult&lt;T&gt;</code></td></tr>
+              <tr><td>Diagnostic endpoint</td><td>Dev-only module/handler listing</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Exit criteria:</strong> API passes smoke tests; OpenAPI documents all Catalog endpoints; health checks report DB status.</p>
+          <p><strong>Status:</strong> <span class="status-done">✅ Complete.</span></p>
+        </section>
+
+        <section id="phase-5">
+          <h2>Phase 5 — Plug-in Modules (Weeks 16–20)</h2>
+          <p><strong>Goal:</strong> Optional packages teams enable with one line of configuration.</p>
+          <table>
+            <thead><tr><th>Package</th><th>Priority</th></tr></thead>
+            <tbody>
+              <tr><td>Identity (JWT)</td><td>High</td></tr>
+              <tr><td>Redis cache</td><td>High</td></tr>
+              <tr><td>OpenTelemetry</td><td>High</td></tr>
+              <tr><td>Background jobs</td><td>Medium</td></tr>
+              <tr><td>Email</td><td>Medium</td></tr>
+              <tr><td>File storage</td><td>Medium</td></tr>
+              <tr><td>Feature flags</td><td>Low</td></tr>
+              <tr><td>Outbox (full)</td><td>Medium</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Second reference module:</strong> <strong>Identity</strong> (register, login, refresh token).</p>
+          <p><strong>Exit criteria:</strong> Host can enable Identity + Redis with config-only changes; auth-protected Catalog endpoints work.</p>
+        </section>
+
+        <section id="phase-6">
+          <h2>Phase 6 — Templates &amp; DX (Weeks 21–24)</h2>
+          <p><strong>Goal:</strong> Developers scaffold projects in minutes.</p>
+          <table>
+            <thead><tr><th>Deliverable</th><th>Details</th></tr></thead>
+            <tbody>
+              <tr><td><code>dotnet new lightappfire-api</code></td><td>Host + one sample module + EF + OpenAPI</td></tr>
+              <tr><td><code>dotnet new lightappfire-module</code></td><td>Domain + Application + Infrastructure stub</td></tr>
+              <tr><td>Architecture tests template</td><td>Layer dependency rules included</td></tr>
+              <tr><td>Programming guide</td><td>Module authoring, middleware authoring, mapping guide</td></tr>
+              <tr><td>Sample deployment</td><td>Docker compose (API + PostgreSQL + Redis)</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Exit criteria:</strong> New project from template builds and runs without manual edits.</p>
+        </section>
+
+        <section id="phase-7">
+          <h2>Phase 7 — Web Application Host (Weeks 25–28)</h2>
+          <p><strong>Goal:</strong> Support server-rendered apps (optional track).</p>
+          <table>
+            <thead><tr><th>Deliverable</th><th>Features</th></tr></thead>
+            <tbody>
+              <tr><td><code>LightAppFire.Web</code></td><td>MVC/Razor integration, anti-forgery</td></tr>
+              <tr><td><code>lightappfire-web</code> template</td><td>MVC + Identity UI stub</td></tr>
+              <tr><td>Shared application layer</td><td>Same handlers for API and web</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Exit criteria:</strong> Single module serves both REST API and Razor pages from one host.</p>
+        </section>
+
+        <section id="phase-8">
+          <h2>Phase 8 — Hardening &amp; Release (Weeks 29–32)</h2>
+          <p><strong>Goal:</strong> Stable v1.0 release.</p>
+          <table>
+            <thead><tr><th>Activity</th><th>Details</th></tr></thead>
+            <tbody>
+              <tr><td>Performance benchmarks</td><td>Mediator + mapper hot path vs baseline</td></tr>
+              <tr><td>Security review</td><td>Auth flows, input validation, secrets</td></tr>
+              <tr><td>Breaking change policy</td><td>SemVer, migration guide</td></tr>
+              <tr><td>NuGet packaging</td><td>Framework packages published</td></tr>
+              <tr><td>Load testing</td><td>Catalog API under concurrent load</td></tr>
+              <tr><td>Documentation freeze</td><td>API reference, troubleshooting</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Exit criteria:</strong> v1.0.0 tagged; NuGet packages published; sample deployable to production-like environment.</p>
+        </section>
+
+        <section id="order">
+          <h2>Implementation order summary</h2>
+          <pre class="pseudo-block">Phase 0  Scaffold + CI
+   ↓
+Phase 1  Module system + Result + Mediator + in-memory Catalog
+   ↓
+Phase 2  Validation + Mapping + Problem Details + Request context
+   ↓
+Phase 3  EF Core + Repository + Domain events + Outbox stub
+   ↓
+Phase 4  OpenAPI + Health + Caching + Idempotency + Pagination
+   ↓
+Phase 5  Identity + Redis + OpenTelemetry plug-ins
+   ↓
+Phase 6  dotnet templates + docs + Docker sample
+   ↓
+Phase 7  Web/MVC host (optional track)
+   ↓
+Phase 8  v1.0 release hardening</pre>
+        </section>
+
+        <section id="metrics">
+          <h2>Success metrics</h2>
+          <table>
+            <thead><tr><th>Metric</th><th>Target</th></tr></thead>
+            <tbody>
+              <tr><td>Time to first API endpoint</td><td>&lt; 15 minutes from template</td></tr>
+              <tr><td>Framework overhead per request</td><td>&lt; 2 ms excluding business logic</td></tr>
+              <tr><td>Package count for minimal API</td><td>≤ 5 NuGet references</td></tr>
+              <tr><td>Module add time</td><td>&lt; 30 minutes with module template</td></tr>
+              <tr><td>Test coverage (framework core)</td><td>≥ 80%</td></tr>
+              <tr><td>Architecture test pass</td><td>100% on CI</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <footer class="site-footer">
+          <p>
+            <a href="index.html">Overview</a>
+            · <a href="architecture.html">Architecture</a>
+            · <a href="features.html">Features</a>
+            · <a href="coding-standards.html">Coding standards</a>
+          </p>
+        </footer>
+      </article>
+
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <ul>
+          <li><a href="#phase-0">Phase 0</a></li>
+          <li><a href="#phase-1">Phase 1</a></li>
+          <li><a href="#phase-2">Phase 2</a></li>
+          <li><a href="#phase-3">Phase 3</a></li>
+          <li><a href="#phase-4">Phase 4</a></li>
+          <li><a href="#phase-5">Phase 5</a></li>
+          <li><a href="#phase-6">Phase 6</a></li>
+          <li><a href="#phase-7">Phase 7</a></li>
+          <li><a href="#phase-8">Phase 8</a></li>
+          <li><a href="#order">Implementation order</a></li>
+          <li><a href="#metrics">Success metrics</a></li>
+        </ul>
+      </aside>
+    </main>
+  </div>
+</body>
+</html>

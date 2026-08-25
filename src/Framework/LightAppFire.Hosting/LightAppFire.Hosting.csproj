@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>LightAppFire.Hosting</RootNamespace>
+    <Description>Host composition and module registration for LightAppFire applications.</Description>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="..\LightAppFire.Abstractions\LightAppFire.Abstractions.csproj" />
+    <ProjectReference Include="..\LightAppFire.Application\LightAppFire.Application.csproj" />
+  </ItemGroup>
+
+</Project>

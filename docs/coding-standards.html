@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coding standards — LightAppFire</title>
+  <meta name="description" content="LightAppFire coding conventions for contributors and module authors.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <a href="index.html" class="brand">LightAppFire</a>
+      <nav class="topbar-nav" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="architecture.html">Architecture</a>
+        <a href="features.html">Features</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="coding-standards.html" class="is-active" aria-current="page">Coding standards</a>
+      </nav>
+    </header>
+
+    <main class="portfolio-layout">
+      <article class="portfolio-main doc-body">
+        <header class="doc-header">
+          <h1>Coding standards</h1>
+          <p class="doc-lead">Conventions for contributors and module authors.</p>
+        </header>
+
+        <section id="general">
+          <h2>General</h2>
+          <ul>
+            <li>Target <strong>.NET 10</strong> with <code>ImplicitUsings</code> and <code>Nullable</code> enabled.</li>
+            <li>Prefer <strong>records</strong> for commands, queries, DTOs, and value objects where immutability fits.</li>
+            <li>Use <strong>sealed</strong> classes by default unless extension is intentional.</li>
+            <li>No business logic in the Host project — composition only.</li>
+            <li>Avoid exception-driven control flow for expected business failures; use <code>Result&lt;T&gt;</code>.</li>
+          </ul>
+        </section>
+
+        <section id="naming">
+          <h2>Naming</h2>
+          <table>
+            <thead><tr><th>Artifact</th><th>Convention</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td>Command</td><td><code>{Verb}{Entity}Command</code></td><td><code>CreateProductCommand</code></td></tr>
+              <tr><td>Query</td><td><code>{Verb}{Entity}Query</code></td><td><code>GetProductByIdQuery</code></td></tr>
+              <tr><td>Handler</td><td><code>{CommandOrQuery}Handler</code></td><td><code>CreateProductHandler</code></td></tr>
+              <tr><td>DTO</td><td><code>{Entity}Dto</code></td><td><code>ProductDto</code></td></tr>
+              <tr><td>Repository interface</td><td><code>I{Entity}Repository</code></td><td><code>IProductRepository</code></td></tr>
+              <tr><td>Module class</td><td><code>{Name}Module</code></td><td><code>CatalogModule</code></td></tr>
+              <tr><td>Domain entity</td><td>Singular noun</td><td><code>Product</code></td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="layers">
+          <h2>Layer rules</h2>
+          <ol>
+            <li><strong>Domain</strong> must not reference Application, Infrastructure, ASP.NET Core, or EF Core.</li>
+            <li><strong>Application</strong> must not reference Infrastructure or ASP.NET Core.</li>
+            <li><strong>Infrastructure</strong> implements Application abstractions; no HTTP types.</li>
+            <li><strong>Host</strong> is the only layer that references all projects and configures the pipeline.</li>
+          </ol>
+          <p>Architecture tests (Phase 6) will enforce these rules in CI.</p>
+        </section>
+
+        <section id="cqrs">
+          <h2>CQRS</h2>
+          <ul>
+            <li>One handler per request type (enforced by LightMediator <code>.Validate()</code>).</li>
+            <li>Handlers are <strong>transient</strong> unless stateful dependencies require otherwise.</li>
+            <li>Keep handlers thin: orchestrate domain + persistence; no HTTP concerns.</li>
+            <li>Register handlers with a <strong>namespace filter</strong> scoped to the module.</li>
+          </ul>
+        </section>
+
+        <section id="mapping">
+          <h2>Mapping</h2>
+          <ul>
+            <li>Declare <code>[LightMap]</code> pairs in the <strong>Application</strong> project.</li>
+            <li>Both source and destination types must be <code>partial</code>.</li>
+            <li>Prefer domain factories (<code>Product.Create(...)</code>) over mapping into new entities from DTOs.</li>
+            <li>Use <code>[LightMapIgnore]</code> for sensitive or server-only fields.</li>
+          </ul>
+        </section>
+
+        <section id="modules">
+          <h2>Modules</h2>
+          <ul>
+            <li>Each module exposes exactly one <code>IAppModule</code> implementation from Infrastructure.</li>
+            <li>Declare <code>DependsOn</code> when registration order matters (e.g. Identity before Catalog).</li>
+            <li>Map endpoints in <code>MapEndpoints</code>; use versioned route prefixes (<code>/api/v1/{resource}</code>).</li>
+            <li>Do not register another module's handlers from the wrong module.</li>
+          </ul>
+        </section>
+
+        <section id="testing">
+          <h2>Testing</h2>
+          <ul>
+            <li>Unit tests for domain logic and framework primitives (<code>Result</code>, <code>Guard</code>, module ordering).</li>
+            <li>Integration tests use <code>WebApplicationFactory</code> for HTTP + mediator flows.</li>
+            <li>Test project naming: <code>LightAppFire.{Area}.Tests</code>.</li>
+            <li>Prefer descriptive test method names: <code>CreateProduct_WithValidData_ReturnsSuccess</code>.</li>
+          </ul>
+        </section>
+
+        <section id="documentation">
+          <h2>Documentation</h2>
+          <ul>
+            <li>Public API surface: XML doc comments on interfaces and extension methods.</li>
+            <li>Module README optional; framework docs live under <code>docs/</code>.</li>
+            <li>Update <a href="features.html">Features</a> status when delivering a feature.</li>
+          </ul>
+        </section>
+
+        <footer class="site-footer">
+          <p>
+            <a href="index.html">Overview</a>
+            · <a href="architecture.html">Architecture</a>
+            · <a href="features.html">Features</a>
+            · <a href="roadmap.html">Roadmap</a>
+          </p>
+        </footer>
+      </article>
+
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <ul>
+          <li><a href="#general">General</a></li>
+          <li><a href="#naming">Naming</a></li>
+          <li><a href="#layers">Layer rules</a></li>
+          <li><a href="#cqrs">CQRS</a></li>
+          <li><a href="#mapping">Mapping</a></li>
+          <li><a href="#modules">Modules</a></li>
+          <li><a href="#testing">Testing</a></li>
+          <li><a href="#documentation">Documentation</a></li>
+        </ul>
+      </aside>
+    </main>
+  </div>
+</body>
+</html>

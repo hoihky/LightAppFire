@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>LightAppFire.Infrastructure.EntityFrameworkCore</RootNamespace>
+    <Description>Entity Framework Core persistence infrastructure for LightAppFire.</Description>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LightAppFire.Abstractions\LightAppFire.Abstractions.csproj" />
+    <ProjectReference Include="..\LightAppFire.Application\LightAppFire.Application.csproj" />
+    <ProjectReference Include="..\LightAppFire.Core\LightAppFire.Core.csproj" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.0" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>LightAppFire.Modules.Catalog.Infrastructure</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="..\LightAppFire.Modules.Catalog.Application\LightAppFire.Modules.Catalog.Application.csproj" />
+    <ProjectReference Include="..\LightAppFire.Modules.Catalog.Domain\LightAppFire.Modules.Catalog.Domain.csproj" />
+    <ProjectReference Include="..\..\..\Framework\LightAppFire.Abstractions\LightAppFire.Abstractions.csproj" />
+    <ProjectReference Include="..\..\..\Framework\LightAppFire.Application\LightAppFire.Application.csproj" />
+    <ProjectReference Include="..\..\..\Framework\LightAppFire.Hosting\LightAppFire.Hosting.csproj" />
+    <ProjectReference Include="..\..\..\Framework\LightAppFire.Infrastructure.EntityFrameworkCore\LightAppFire.Infrastructure.EntityFrameworkCore.csproj" />
+    <ProjectReference Include="..\..\..\..\..\lightmediator\src\LightMediator\LightMediator.csproj" />
+    <ProjectReference Include="..\..\..\..\..\lightmapper\src\LightMapper\LightMapper.csproj" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" Version="10.0.0" />
+  </ItemGroup>
+
+</Project>

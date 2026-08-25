@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Architecture — LightAppFire</title>
+  <meta name="description" content="LightAppFire architecture: Clean Architecture layers, modular monolith, CQRS flow, LightMediator and LightMapper integration.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <a href="index.html" class="brand">LightAppFire</a>
+      <nav class="topbar-nav" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="architecture.html" class="is-active" aria-current="page">Architecture</a>
+        <a href="features.html">Features</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="coding-standards.html">Coding standards</a>
+      </nav>
+    </header>
+
+    <main class="portfolio-layout">
+      <article class="portfolio-main doc-body">
+        <header class="doc-header">
+          <h1>Architecture</h1>
+          <p class="doc-lead">
+            LightAppFire is a lightweight ASP.NET Core foundation for Web APIs and web applications as a
+            modular monolith with Clean Architecture and CQRS.
+          </p>
+        </header>
+
+        <section id="vision">
+          <h2>Vision</h2>
+          <table>
+            <thead><tr><th>Principle</th><th>Application</th></tr></thead>
+            <tbody>
+              <tr><td>Lightweight</td><td>Thin abstractions, opt-in modules</td></tr>
+              <tr><td>Fast to start</td><td>Runnable API from template in minutes</td></tr>
+              <tr><td>Opinionated</td><td>Layer boundaries, module layout, CQRS conventions</td></tr>
+              <tr><td>Flexible</td><td>Swap persistence, auth, cache via interfaces</td></tr>
+              <tr><td>Extensible</td><td>Module system, middleware pipeline, plug-in packages</td></tr>
+            </tbody>
+          </table>
+          <p>
+            <strong>First-party dependencies:</strong> LightMediator (CQRS bus), LightMapper (compile-time mapping).<br>
+            <strong>Target runtime:</strong> .NET 10, ASP.NET Core minimal hosting.
+          </p>
+        </section>
+
+        <section id="layers">
+          <h2>Layer diagram</h2>
+          <pre class="pseudo-block">┌─────────────────────────────────────────────────────────────┐
+│  Host (LightAppFire.Api.Host)                               │
+│  Program.cs, module composition, middleware pipeline        │
+└──────────────────────────┬──────────────────────────────────┘
+                           │
+┌──────────────────────────▼──────────────────────────────────┐
+│  Hosting (LightAppFire.Hosting)                             │
+│  AddLightAppFire(), module registration, endpoint mapping   │
+└──────────────────────────┬──────────────────────────────────┘
+                           │
+┌──────────────────────────▼──────────────────────────────────┐
+│  Module Infrastructure (*.Infrastructure)                   │
+│  IAppModule, repositories, persistence adapters             │
+└──────────────────────────┬──────────────────────────────────┘
+                           │ IMediator.SendAsync
+┌──────────────────────────▼──────────────────────────────────┐
+│  Module Application (*.Application)                         │
+│  Commands, Queries, Handlers, DTOs, Mappings                │
+└──────────────────────────┬──────────────────────────────────┘
+                           │ uses
+┌──────────────────────────▼──────────────────────────────────┐
+│  Module Domain (*.Domain)                                   │
+│  Entities, Value Objects, Domain Events                     │
+└─────────────────────────────────────────────────────────────┘
+
+Shared framework:
+  LightAppFire.Abstractions  — contracts, Result, IAppModule
+  LightAppFire.Core          — Entity, AggregateRoot, Guard
+  LightAppFire.Application   — mediator helpers, middleware</pre>
+          <p>
+            <strong>Dependency rule:</strong> Domain depends on nothing. Application → Domain + Abstractions.
+            Infrastructure → Application + Domain. Host → all (composition root only).
+          </p>
+        </section>
+
+        <section id="modules">
+          <h2>Modular monolith</h2>
+          <p>Each business capability is a <strong>module</strong> — a vertical slice with Domain, Application, and Infrastructure projects.</p>
+          <pre class="pseudo-block">src/
+├── Framework/
+│   ├── LightAppFire.Abstractions/
+│   ├── LightAppFire.Core/
+│   ├── LightAppFire.Application/
+│   ├── LightAppFire.Hosting/
+│   └── LightAppFire.Infrastructure.EntityFrameworkCore/
+├── Modules/
+│   └── Catalog/
+│       ├── LightAppFire.Modules.Catalog.Domain/
+│       ├── LightAppFire.Modules.Catalog.Application/
+│       └── LightAppFire.Modules.Catalog.Infrastructure/
+└── Hosts/
+    └── LightAppFire.Api.Host/</pre>
+
+          <h3>Module contract</h3>
+          <p>Every module implements <code>IAppModule</code>:</p>
+          <ul>
+            <li><code>Name</code> — unique module identifier</li>
+            <li><code>DependsOn</code> — other module names (topological registration order)</li>
+            <li><code>ConfigureServices</code> — DI registration, mediator handlers, mappers</li>
+            <li><code>MapEndpoints</code> — minimal API route mapping</li>
+          </ul>
+          <p>Modules communicate in-process via LightMediator. Boundaries are preserved for future extraction.</p>
+        </section>
+
+        <section id="cqrs">
+          <h2>CQRS flow</h2>
+          <pre class="pseudo-block">HTTP Request
+    → CorrelationIdMiddleware → IRequestContext
+    → Minimal API
+        → IMediator.SendAsync(Command | Query)
+            → LoggingMiddleware (outer)
+                → ValidationMiddleware (FluentValidation)
+                    → QueryCachingMiddleware
+                        → TransactionMiddleware (commands only)
+                            → IRequestHandler
+                                → Domain logic / Repository
+                                → LightMapper (read model → DTO)
+                        → Result&lt;T&gt;
+    → ResultHttpExtensions / Problem Details</pre>
+          <ul>
+            <li><strong>Commands:</strong> <code>IRequest&lt;Result&lt;T&gt;&gt;</code> + <code>ITransactionalRequest</code></li>
+            <li><strong>Queries:</strong> <code>IRequest&lt;Result&lt;T&gt;&gt;</code> (+ optional <code>ICacheableQuery</code>)</li>
+            <li><strong>Side effects:</strong> domain events dispatched after EF <code>SaveChanges</code></li>
+          </ul>
+        </section>
+
+        <section id="lightmediator">
+          <h2>LightMediator integration</h2>
+          <table>
+            <thead><tr><th>Concern</th><th>Mechanism</th></tr></thead>
+            <tbody>
+              <tr><td>Commands / queries</td><td><code>IRequest&lt;TResponse&gt;</code>, <code>IRequestHandler&lt;,&gt;</code></td></tr>
+              <tr><td>Cross-cutting behavior</td><td>Open-generic <code>IRequestMiddleware&lt;,&gt;</code></td></tr>
+              <tr><td>Handler discovery</td><td><code>RegisterModuleHandlers</code> + namespace filter per module</td></tr>
+              <tr><td>Startup safety</td><td><code>.Validate()</code> — one handler per request type</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="lightmapper">
+          <h2>LightMapper integration</h2>
+          <p>Mapping pairs live in the <strong>Application</strong> assembly (generator requirement).</p>
+          <table>
+            <thead><tr><th>Mapping</th><th>Convention</th></tr></thead>
+            <tbody>
+              <tr><td>Entity → Response DTO</td><td><code>[LightMap(typeof(ProductDto))]</code> on Application read model</td></tr>
+              <tr><td>Create flows</td><td>Domain factory methods; project to read model; map to DTO</td></tr>
+              <tr><td>DI</td><td><code>[assembly: GenerateLightMapperServiceRegistrations]</code> + <code>AddLightMapperMappers()</code></td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="packages">
+          <h2>Solution packages</h2>
+          <table>
+            <thead><tr><th>Package</th><th>Role</th></tr></thead>
+            <tbody>
+              <tr><td><code>LightAppFire.Abstractions</code></td><td><code>IAppModule</code>, <code>Result</code>, <code>IUnitOfWork</code></td></tr>
+              <tr><td><code>LightAppFire.Core</code></td><td>Domain primitives</td></tr>
+              <tr><td><code>LightAppFire.Application</code></td><td>Mediator middleware, registration helpers</td></tr>
+              <tr><td><code>LightAppFire.Hosting</code></td><td>Host composition, API platform</td></tr>
+              <tr><td><code>LightAppFire.Infrastructure.EntityFrameworkCore</code></td><td>EF Core persistence</td></tr>
+              <tr><td>Plug-ins (planned)</td><td>Identity, Redis, OpenTelemetry, Outbox (full)</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <footer class="site-footer">
+          <p>
+            <a href="index.html">Overview</a>
+            · <a href="features.html">Features</a>
+            · <a href="roadmap.html">Roadmap</a>
+            · <a href="coding-standards.html">Coding standards</a>
+          </p>
+        </footer>
+      </article>
+
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <ul>
+          <li><a href="#vision">Vision</a></li>
+          <li><a href="#layers">Layers</a></li>
+          <li><a href="#modules">Modules</a></li>
+          <li><a href="#cqrs">CQRS flow</a></li>
+          <li><a href="#lightmediator">LightMediator</a></li>
+          <li><a href="#lightmapper">LightMapper</a></li>
+          <li><a href="#packages">Packages</a></li>
+        </ul>
+      </aside>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <RootNamespace>LightAppFire.Api.Host</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Framework\LightAppFire.Hosting\LightAppFire.Hosting.csproj" />
+    <ProjectReference Include="..\..\Modules\Catalog\LightAppFire.Modules.Catalog.Infrastructure\LightAppFire.Modules.Catalog.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>LightAppFire.Application</RootNamespace>
+    <Description>Application-layer helpers and mediator middleware for LightAppFire.</Description>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LightAppFire.Abstractions\LightAppFire.Abstractions.csproj" />
+    <ProjectReference Include="..\LightAppFire.Core\LightAppFire.Core.csproj" />
+    <ProjectReference Include="..\..\..\..\lightmediator\src\LightMediator\LightMediator.csproj" />
+    <PackageReference Include="FluentValidation" Version="11.11.0" />
+    <PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Options" Version="10.0.0" />
+  </ItemGroup>
+
+</Project>

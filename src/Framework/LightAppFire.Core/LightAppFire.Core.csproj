@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>LightAppFire.Core</RootNamespace>
+    <Description>Domain primitives for LightAppFire applications.</Description>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LightAppFire.Abstractions\LightAppFire.Abstractions.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="LightAppFire.Infrastructure.EntityFrameworkCore.Tests" />
+  </ItemGroup>
+
+</Project>

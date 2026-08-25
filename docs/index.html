@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LightAppFire — Lightweight ASP.NET Core framework</title>
+  <meta name="description" content="LightAppFire is a modular monolith foundation for Web APIs with Clean Architecture, CQRS, LightMediator, and LightMapper.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <a href="index.html" class="brand">LightAppFire</a>
+      <nav class="topbar-nav" aria-label="Primary">
+        <a href="#purpose">Purpose</a>
+        <a href="#stack">Stack</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#docs">Documentation</a>
+        <a href="architecture.html">Architecture guide</a>
+        <a href="https://github.com/hoihky/lightmediator" target="_blank" rel="noopener">LightMediator ↗</a>
+      </nav>
+    </header>
+
+    <main class="portfolio-layout">
+      <div class="portfolio-main">
+        <section class="hero" id="top">
+          <div class="hero-logo" aria-hidden="true">LF</div>
+          <div class="hero-text">
+            <h1>LightAppFire</h1>
+            <p class="hero-tagline">
+              A lightweight ASP.NET Core foundation for Web APIs and web applications — built as a
+              <strong>modular monolith</strong> with <strong>Clean Architecture</strong> and
+              <strong>CQRS</strong>, powered by LightMediator and LightMapper.
+            </p>
+            <div class="hero-links">
+              <a href="architecture.html">Architecture guide →</a>
+              <a href="roadmap.html">Roadmap</a>
+              <a href="features.html">Features</a>
+              <a href="#quick-start">Quick start</a>
+            </div>
+          </div>
+        </section>
+
+        <p class="disclaimer">
+          <strong>Work in progress:</strong> LightAppFire is under active development (Phases 0–4 complete).
+          APIs and module contracts may change before v1.0. See the roadmap for planned plug-ins and templates.
+        </p>
+
+        <section id="purpose">
+          <h2 class="section-title">Purpose &amp; objectives</h2>
+          <p class="about-body">
+            LightAppFire fills the gap between raw ASP.NET Core minimal APIs and heavy enterprise frameworks.
+            The goal is a foundation that stays <strong>small</strong>, <strong>opinionated</strong>, and
+            <strong>fast to adopt</strong> — without sacrificing layer boundaries or testability.
+          </p>
+
+          <div class="career-grid">
+            <article class="career-card">
+              <h3>Modular monolith</h3>
+              <p>
+                Business capabilities ship as vertical modules (Domain, Application, Infrastructure) registered
+                through <code>IAppModule</code> with explicit dependency ordering.
+              </p>
+            </article>
+
+            <article class="career-card">
+              <h3>CQRS pipeline</h3>
+              <p>
+                Commands and queries flow through LightMediator with logging, FluentValidation, query caching,
+                and transactional middleware — all composable and module-scoped.
+              </p>
+            </article>
+
+            <article class="career-card">
+              <h3>Production API platform</h3>
+              <p>
+                Versioned routes, health checks, rate limiting, CORS, idempotency, EF Core persistence,
+                domain events, and RFC 7807 error responses out of the box.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section id="stack">
+          <h2 class="section-title">Technology stack</h2>
+          <p class="section-lead">First-party dependencies and target runtime.</p>
+
+          <div class="project-grid">
+            <article class="project-card">
+              <div class="project-meta"><span class="tag">Runtime</span></div>
+              <h3>.NET 10 + ASP.NET Core</h3>
+              <p>Minimal hosting model, OpenAPI in Development, SQLite/EF Core for the reference Catalog module.</p>
+            </article>
+
+            <article class="project-card">
+              <div class="project-meta"><span class="tag">CQRS</span></div>
+              <h3>LightMediator</h3>
+              <p>Compile-time handler registration, open-generic middleware pipeline, and startup validation.</p>
+            </article>
+
+            <article class="project-card">
+              <div class="project-meta"><span class="tag">Mapping</span></div>
+              <h3>LightMapper</h3>
+              <p>Compile-time DTO mapping with Roslyn source generators — no reflection on the hot path.</p>
+            </article>
+
+            <article class="project-card">
+              <div class="project-meta"><span class="tag">Reference</span></div>
+              <h3>Catalog module</h3>
+              <p>Full CRUD products API demonstrating persistence, validation, pagination, and platform middleware.</p>
+            </article>
+          </div>
+
+          <ul class="skill-list" aria-label="Technologies">
+            <li>Clean Architecture</li>
+            <li>CQRS</li>
+            <li>EF Core</li>
+            <li>FluentValidation</li>
+            <li>Domain events</li>
+            <li>Outbox stub</li>
+            <li>Result pattern</li>
+            <li>Specification</li>
+          </ul>
+        </section>
+
+        <section id="architecture">
+          <h2 class="section-title">High-level architecture</h2>
+          <p class="section-lead">Request flow from HTTP to domain and back.</p>
+
+          <div class="arch-flow" role="img" aria-label="LightAppFire request flow">
+            <div class="arch-box">
+              <strong>HTTP</strong>
+              <span>Versioned minimal API</span>
+            </div>
+            <div class="arch-arrow" aria-hidden="true">→</div>
+            <div class="arch-box">
+              <strong>LightMediator</strong>
+              <span>Command / Query</span>
+            </div>
+            <div class="arch-arrow" aria-hidden="true">→</div>
+            <div class="arch-box">
+              <strong>Handler</strong>
+              <span>Domain + Repository</span>
+            </div>
+            <div class="arch-arrow" aria-hidden="true">→</div>
+            <div class="arch-box">
+              <strong>Result&lt;T&gt;</strong>
+              <span>Problem Details / DTO</span>
+            </div>
+          </div>
+
+          <pre class="code-block"><code><span class="cm">// Host composition</span>
+builder.Services.AddLightAppFire(builder.Configuration, b =&gt;
+    b.AddModule&lt;CatalogModule&gt;());
+
+app.UseLightAppFire();
+app.MapLightAppFireHealthChecks();
+app.MapLightAppFireModules();</code></pre>
+        </section>
+
+        <section id="quick-start">
+          <h2 class="section-title">Quick start</h2>
+          <pre class="code-block"><code>dotnet run --project src/Hosts/LightAppFire.Api.Host
+
+<span class="cm"># Health</span>
+GET /health/ready
+
+<span class="cm"># Catalog API (v1)</span>
+POST /api/v1/products  { "name": "Widget", "price": 9.99 }
+GET  /api/v1/products?page=1&amp;pageSize=20</code></pre>
+        </section>
+
+        <section id="docs">
+          <h2 class="section-title">Documentation</h2>
+          <p class="section-lead">Guides for architecture, features, roadmap, and contributor conventions.</p>
+
+          <div class="project-grid">
+            <a class="project-card" href="architecture.html">
+              <div class="project-meta"><span class="tag">Guide</span></div>
+              <h3>Architecture</h3>
+              <p>Layers, module contract, CQRS flow, LightMediator and LightMapper integration.</p>
+            </a>
+
+            <a class="project-card" href="features.html">
+              <div class="project-meta"><span class="tag">Catalog</span></div>
+              <h3>Features</h3>
+              <p>Complete feature list with delivery status across all framework areas.</p>
+            </a>
+
+            <a class="project-card" href="roadmap.html">
+              <div class="project-meta"><span class="tag">Plan</span></div>
+              <h3>Roadmap</h3>
+              <p>Phased development plan from scaffold through v1.0 release hardening.</p>
+            </a>
+
+            <a class="project-card" href="coding-standards.html">
+              <div class="project-meta"><span class="tag">Contributors</span></div>
+              <h3>Coding standards</h3>
+              <p>Naming, layer rules, CQRS conventions, mapping, modules, and testing.</p>
+            </a>
+          </div>
+        </section>
+
+        <footer class="site-footer">
+          <p>
+            <a href="architecture.html">Architecture</a>
+            · <a href="features.html">Features</a>
+            · <a href="roadmap.html">Roadmap</a>
+            · <a href="coding-standards.html">Coding standards</a>
+            · <a href="https://github.com/hoihky/lightmediator" target="_blank" rel="noopener">LightMediator</a>
+            · <a href="https://github.com/hoihky/lightmapper" target="_blank" rel="noopener">LightMapper</a>
+            · Licensed under <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT</a>
+          </p>
+        </footer>
+      </div>
+
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <ul>
+          <li><a href="#purpose">Purpose</a></li>
+          <li><a href="#stack">Stack</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#quick-start">Quick start</a></li>
+          <li><a href="#docs">Documentation</a></li>
+          <li><a href="architecture.html">Architecture guide</a></li>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="roadmap.html">Roadmap</a></li>
+          <li><a href="coding-standards.html">Coding standards</a></li>
+        </ul>
+      </aside>
+    </main>
+  </div>
+</body>
+</html>

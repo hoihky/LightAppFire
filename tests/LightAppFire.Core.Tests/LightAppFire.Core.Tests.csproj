@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>LightAppFire.Core.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.3">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Framework\LightAppFire.Abstractions\LightAppFire.Abstractions.csproj" />
+    <ProjectReference Include="..\..\src\Framework\LightAppFire.Application\LightAppFire.Application.csproj" />
+    <ProjectReference Include="..\..\src\Framework\LightAppFire.Core\LightAppFire.Core.csproj" />
+    <ProjectReference Include="..\..\src\Framework\LightAppFire.Hosting\LightAppFire.Hosting.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Catalog\LightAppFire.Modules.Catalog.Domain\LightAppFire.Modules.Catalog.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

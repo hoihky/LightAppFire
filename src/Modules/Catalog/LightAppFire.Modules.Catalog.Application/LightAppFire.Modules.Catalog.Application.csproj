@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="..\..\..\..\..\lightmapper\src\LightMapper\build\LightMapper.targets" />
+
+  <PropertyGroup>
+    <RootNamespace>LightAppFire.Modules.Catalog.Application</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LightAppFire.Modules.Catalog.Domain\LightAppFire.Modules.Catalog.Domain.csproj" />
+    <ProjectReference Include="..\..\..\Framework\LightAppFire.Abstractions\LightAppFire.Abstractions.csproj" />
+    <ProjectReference Include="..\..\..\Framework\LightAppFire.Application\LightAppFire.Application.csproj" />
+    <ProjectReference Include="..\..\..\..\..\lightmediator\src\LightMediator\LightMediator.csproj" />
+    <ProjectReference Include="..\..\..\..\..\lightmapper\src\LightMapper\LightMapper.csproj" />
+    <PackageReference Include="FluentValidation" Version="11.11.0" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="11.11.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.0" />
+  </ItemGroup>
+
+</Project>
