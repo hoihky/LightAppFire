@@ -270,23 +270,71 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
   border-radius: 999px;
 }
 
-.code-block {
-  margin: 1.25rem 0;
-  padding: 1rem 1.15rem;
-  background: var(--code-bg);
-  color: var(--code-text);
+/* Fenced code blocks — aligned with MDWeb docs (tutorial.html) */
+.portfolio-main pre,
+.doc-body pre {
+  margin: 1rem 0;
+  padding: 0;
+  background: transparent;
   border-radius: var(--radius);
+  overflow: hidden;
   box-shadow: var(--shadow);
-  overflow-x: auto;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  line-height: 1.55;
 }
 
-.code-block .kw { color: #c084fc; }
-.code-block .attr { color: #67e8f9; }
-.code-block .type { color: #86efac; }
-.code-block .cm { color: #94a3b8; }
+.portfolio-main pre > code,
+.doc-body pre > code {
+  display: block;
+  padding: 1rem 1.15rem;
+  overflow-x: auto;
+  line-height: 1.55;
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+  white-space: pre;
+}
+
+.portfolio-main pre > code:not(.hljs),
+.doc-body pre > code:not(.hljs) {
+  background: var(--code-bg);
+  color: var(--code-text);
+}
+
+.portfolio-main pre code.hljs,
+.doc-body pre code.hljs {
+  display: block;
+  padding: 1rem 1.15rem;
+  overflow-x: auto;
+  line-height: 1.55;
+  border-radius: var(--radius);
+}
+
+.portfolio-main pre > code:not(.hljs) .cm,
+.doc-body pre > code:not(.hljs) .cm {
+  color: #5c6370;
+  font-style: italic;
+}
+
+.portfolio-main pre > code:not(.hljs) .kw,
+.doc-body pre > code:not(.hljs) .kw {
+  color: #c678dd;
+}
+
+.portfolio-main pre > code:not(.hljs) .type,
+.doc-body pre > code:not(.hljs) .type {
+  color: #e6c07b;
+}
+
+.portfolio-main pre > code:not(.hljs) .attr,
+.doc-body pre > code:not(.hljs) .attr {
+  color: #d19a66;
+}
+
+.portfolio-main pre > code:not(.hljs) .str,
+.doc-body pre > code:not(.hljs) .str {
+  color: #98c379;
+}
 
 .arch-flow {
   display: flex;
@@ -504,19 +552,6 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
   padding: 0.15em 0.4em;
   border-radius: 5px;
   color: #be185d;
-}
-
-.doc-body pre {
-  margin: 1rem 0;
-  padding: 1rem 1.15rem;
-  background: var(--code-bg);
-  color: var(--code-text);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  overflow-x: auto;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  line-height: 1.55;
 }
 
 .doc-body table {
